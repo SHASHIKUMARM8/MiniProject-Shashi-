@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost & Found Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-search"></i>
+                    <span>Campus Lost & Found</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Home</a></li>
+                        <li><a href="#items">Browse Items</a></li>
+                        <li><a href="#" id="reportNav">Report</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <button class="btn btn-outline" id="loginBtn">Login</button>
+                    <button class="btn btn-primary" id="registerBtn">Register</button>
+                    <div class="user-profile hidden" id="userProfile">
+                        <div class="avatar" id="userAvatar">U</div>
+                        <span id="userName">User</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Find What You've Lost</h1>
+            <p>Reuniting students with their lost belongings across campus</p>
+            <div class="hero-actions">
+                <button class="btn btn-secondary" id="reportLostBtn">
+                    <i class="fas fa-plus"></i> Report Lost Item
+                </button>
+                <button class="btn btn-outline" id="browseFoundBtn">
+                    <i class="fas fa-search"></i> Browse Found Items
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search items by title, description...">
+                <button class="btn btn-primary" id="searchBtn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+            <div class="filters">
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="documents">Documents</option>
+                    <option value="keys">Keys</option>
+                    <option value="wallets">Wallets</option>
+                    <option value="bags">Bags</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="books">Books</option>
+                    <option value="other">Other</option>
+                </select>
+                <select id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="lost">Lost Items</option>
+                    <option value="found">Found Items</option>
+                </select>
+                <button class="btn btn-outline" id="clearFilters">Clear Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Items Section -->
+    <section class="main-content" id="items">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-clock"></i> Recent Items
+            </h2>
+            <div class="items-grid" id="itemsGrid">
+                <!-- Items will be loaded here by JavaScript -->
+                <div class="loading">Loading items...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Campus Lost & Found Portal. All rights reserved.</p>
+            <p>Backend: <span id="backendStatus">Checking...</span></p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay hidden" id="loginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Login to Your Account</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <input type="email" placeholder="Email Address" required value="test@campus.edu">
+                    <input type="password" placeholder="Password" required value="password">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p style="text-align: center; margin-top: 15px;">
+                    Don't have an account? <a href="#" id="showRegister">Register here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay hidden" id="registerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Create Account</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <input type="text" placeholder="Full Name" required value="John Doe">
+                    <input type="email" placeholder="Campus Email" required value="john@campus.edu">
+                    <input type="text" placeholder="Student ID" required value="20240001">
+                    <input type="password" placeholder="Password" required value="password">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+                <p style="text-align: center; margin-top: 15px;">
+                    Already have an account? <a href="#" id="showLogin">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+<!-- Improved Report Modal with Submit Only on Step 2 -->
+<div class="modal-overlay hidden" id="reportModal">
+    <div class="modal" style="max-width: 500px; max-height: 90vh; display: flex; flex-direction: column;">
+        <div class="modal-header" style="flex-shrink: 0;">
+            <h3 style="display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-flag"></i> Report Item
+            </h3>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body" style="flex: 1; overflow-y: auto; padding: 1.5rem;">
+            <!-- Quick Type Selection -->
+            <div class="quick-type" style="margin-bottom: 1.5rem;">
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <h4 style="color: var(--dark); margin-bottom: 0.5rem;">What would you like to do?</h4>
+                    <p style="color: var(--gray); font-size: 0.9rem;">Choose one option to get started</p>
+                </div>
+                <div class="type-buttons" style="display: flex; gap: 10px;">
+                    <button type="button" class="type-btn active" data-type="lost" style="flex: 1;">
+                        <i class="fas fa-search"></i>
+                        <span>I Lost Something</span>
+                        <small>Can't find your item</small>
+                    </button>
+                    <button type="button" class="type-btn" data-type="found" style="flex: 1;">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>I Found Something</span>
+                        <small>Found someone else's item</small>
+                    </button>
+                </div>
+            </div>
+
+            <form id="reportForm">
+                <input type="hidden" name="type" value="lost" id="itemType">
+                
+                <!-- Step 1 - Basic Info (NO SUBMIT BUTTON) -->
+                <div class="form-step active" id="step1">
+                    <div class="form-group">
+                        <label>What did you lose/find? *</label>
+                        <input type="text" name="title" placeholder="e.g., iPhone, Wallet, Keys, Book..." required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select name="category" required>
+                            <option value="">Choose category</option>
+                            <option value="electronics">📱 Electronics</option>
+                            <option value="documents">📄 Documents</option>
+                            <option value="keys">🔑 Keys</option>
+                            <option value="wallets">👛 Wallets</option>
+                            <option value="bags">🎒 Bags</option>
+                            <option value="clothing">👕 Clothing</option>
+                            <option value="books">📚 Books</option>
+                            <option value="other">📦 Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Where? *</label>
+                        <input type="text" name="location" placeholder="e.g., Library, Cafeteria, Room 205..." required>
+                    </div>
+                    
+                    <!-- Only Next Button on Step 1 -->
+                    <div class="form-actions" style="display: flex; gap: 10px; margin-top: 2rem;">
+                        <button type="button" class="btn btn-outline" onclick="showModal('reportModal', false)" style="flex: 1;">
+                            Cancel
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="showStep(2)" style="flex: 1;">
+                            Continue <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2 - Additional Details (WITH SUBMIT BUTTON) -->
+                <div class="form-step hidden" id="step2">
+                    <div class="step-header" style="display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+                        <button type="button" class="btn-text" onclick="showStep(1)" style="background: none; border: none; color: var(--primary); cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <div style="flex: 1; text-align: center;">
+                            <span style="color: var(--gray); font-size: 0.9rem;">Step 2 of 2</span>
+                            <div style="font-weight: 600; color: var(--dark);">Additional Details</div>
+                        </div>
+                    </div>
+
+                    <div class="form-content">
+                        <div class="form-group">
+                            <label>Describe the item *</label>
+                            <textarea name="description" placeholder="Be specific about appearance, condition, and any unique features...
+• Color, size, brand
+• Scratches, damages
+• Contents (if any)
+• Special markings" 
+                                      rows="5" required></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Color</label>
+                                <input type="text" name="color" placeholder="e.g., Black, Blue, Red">
+                            </div>
+                            <div class="form-group">
+                                <label>Brand</label>
+                                <input type="text" name="brand" placeholder="e.g., Apple, Nike, Samsung">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Your Email *</label>
+                            <input type="email" name="contactEmail" placeholder="We'll use this to contact you" required>
+                        </div>
+
+                        <div class="form-tips" style="background: #f0f7ff; padding: 1rem; border-radius: var(--radius); margin: 1.5rem 0; border-left: 4px solid var(--primary);">
+                            <p style="margin: 0; color: #2c3e50; font-size: 0.85rem; display: flex; align-items: start; gap: 8px;">
+                                <i class="fas fa-lightbulb" style="color: var(--warning); margin-top: 2px;"></i>
+                                <span><strong>Pro tip:</strong> The more details you provide, the easier it will be to identify and return your item!</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- SUBMIT BUTTON ONLY ON STEP 2 -->
+                    <div class="submit-section" style="background: #f8f9fa; padding: 1.5rem; margin: 2rem -1.5rem -1.5rem -1.5rem; border-top: 1px solid #eee; position: sticky; bottom: 0;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">
+                            <i class="fas fa-paper-plane"></i> Submit Report
+                        </button>
+                        <p style="text-align: center; margin: 0.5rem 0 0 0; color: var(--gray); font-size: 0.8rem;">
+                            Your item will appear immediately in the listings
+                        </p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Item Details Modal -->
+<div class="modal-overlay hidden" id="itemDetailsModal">
+    <div class="modal" style="max-width: 700px;">
+        <div class="modal-header">
+            <h3><i class="fas fa-info-circle"></i> Item Details</h3>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="itemDetailsContent">
+                <!-- Details will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
